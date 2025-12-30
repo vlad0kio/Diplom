@@ -1,0 +1,92 @@
+<header class="header">
+    <div class="header-content">
+        <a href="{% url 'feed' %}" class="logo">SocialNet</a>
+
+        <div class="search-bar">
+            <form method="GET" action="{% url 'search' %}">
+                <input type="text" name="q" placeholder="Поиск людей, постов..."
+                       value="{{ request.GET.q }}">
+            </form>
+        </div>
+
+        <div class="nav-icons">
+            <a href="{% url 'feed' %}" class="nav-icon" title="Главная">
+                <span>🏠</span>
+            </a>
+
+            <a href="{% url 'profile' user.username %}" class="nav-icon" title="Профиль">
+                <span>👤</span>
+            </a>
+
+            <a href="{% url 'friends' %}" class="nav-icon" title="Друзья">
+                <span>👥</span>
+            </a>
+
+            <a href="{% url 'messages' %}" class="nav-icon {% if unread_messages_count %}has-notifications{% endif %}"
+               title="Сообщения">
+                <span>💬</span>
+            </a>
+
+            <a href="{% url 'notifications' %}" class="nav-icon {% if unread_notifications_count %}has-notifications{% endif %}"
+               title="Уведомления">
+                <span>🔔</span>
+            </a>
+
+            <div class="dropdown">
+                <button class="nav-icon" title="Меню">
+                    <span>⚙️</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="{% url 'settings' %}">Настройки</a>
+                    <a href="{% url 'logout' %}">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    min-width: 150px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 1000;
+    padding: 8px 0;
+    margin-top: 5px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeIn 0.2s;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 16px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background: #f0f2f5;
+    color: #1877f2;
+}
+
+.dropdown-menu a:last-child {
+    color: #ff4444;
+    border-top: 1px solid #eee;
+    margin-top: 4px;
+}
+</style>
