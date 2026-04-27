@@ -5,7 +5,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ваш-секретный-ключ'  # Не меняйте если уже есть
+SECRET_KEY = 'django-insecure-ваш-секретный-ключ'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -20,7 +20,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main',  # Ваше приложение
+
+    # Наши приложения
+    'accounts',
+    'posts',
+    'friendships',
+    'messaging',
+    'core',
 ]
 
 MIDDLEWARE = [
@@ -31,17 +37,18 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'main.middleware.Handle404Middleware',
-    'main.middleware.OnlineStatusMiddleware',
+
+    # Кастомные middleware
+    'core.middleware.OnlineStatusMiddleware',
 ]
 
-ROOT_URLCONF = 'woody.urls'  # ← ИЗМЕНЕНО: 'woody' вместо 'your_project'
+ROOT_URLCONF = 'woody.urls'
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
-            os.path.join(BASE_DIR, 'main/templates'),
+            os.path.join(BASE_DIR, 'templates'),
         ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -50,12 +57,13 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.notifications_processor',
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'woody.wsgi.application'  # ← ИЗМЕНЕНО: 'woody'
+WSGI_APPLICATION = 'woody.wsgi.application'
 
 # Database
 DATABASES = {
@@ -88,10 +96,15 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+
+# В режиме разработки Django будет искать статику в этих папках
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'main/static'),
+    # Убираем несуществующую папку static из корня
+    # Вместо этого будем использовать статику из приложений
 ]
+
+# Папка для собранной статики (для продакшена)
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 # Media files
@@ -102,12 +115,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Login settings
-LOGIN_URL = '/login/'
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/feed/'
+LOGOUT_REDIRECT_URL = '/accounts/login/'
 
 # Email settings (для разработки)
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Настройка страницы 404
-handler404 = 'main.views.custom_404_view'
+handler404 = 'core.views.custom_404_view'
