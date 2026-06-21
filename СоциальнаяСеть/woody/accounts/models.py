@@ -9,6 +9,16 @@ class Profile(models.Model):
     avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
     bio = models.TextField(max_length=500, blank=True)
     location = models.CharField(max_length=100, blank=True)
+
+    shop_name = models.CharField(max_length=120, blank=True, verbose_name='Название магазина')
+    shop_address = models.CharField(max_length=255, blank=True, verbose_name='Адрес магазина')
+    shop_latitude = models.DecimalField(
+        max_digits=9, decimal_places=6, null=True, blank=True, verbose_name='Широта',
+    )
+    shop_longitude = models.DecimalField(
+        max_digits=9, decimal_places=6, null=True, blank=True, verbose_name='Долгота',
+    )
+
     birth_date = models.DateField(null=True, blank=True)
     website = models.URLField(max_length=200, blank=True)
     phone = models.CharField(max_length=20, blank=True)
@@ -37,6 +47,29 @@ class Profile(models.Model):
         if self.user.first_name and self.user.last_name:
             return f'{self.user.first_name} {self.user.last_name}'
         return self.user.username
+
+    @property
+    def has_shop_location(self):
+        return self.shop_latitude is not None and self.shop_longitude is not None
+
+    @property
+    def yandex_map_embed_url(self):
+        if not self.has_shop_location:
+            return ''
+        lon = float(self.shop_longitude)
+        lat = float(self.shop_latitude)
+        return (
+            f'https://yandex.ru/map-widget/v1/?ll={lon}%2C{lat}&z=16&l=map'
+            f'&pt={lon},{lat},pm2rdm'
+        )
+
+    @property
+    def yandex_map_link(self):
+        if not self.has_shop_location:
+            return ''
+        lon = float(self.shop_longitude)
+        lat = float(self.shop_latitude)
+        return f'https://yandex.ru/maps/?pt={lon},{lat}&z=16&l=map'
 
 
 @receiver(post_save, sender=User)

@@ -1,0 +1,8 @@
+V0=5128
+Tn=102
+To=109.14
+Tut=61.12
+Zp_osn=2892.69
+Sr=5286.38
+Co=7422.07
+File saved: экономика_Woody.docx

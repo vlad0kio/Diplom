@@ -22,7 +22,7 @@
 
     <!-- Сообщения -->
     <div id="messages-list">
-        {% for message in messages %}
+        {% for message in chat_messages %}
         <div class="message {% if message.sender == request.user %}own{% else %}other{% endif %}" data-message-id="{{ message.id }}">
             {% if message.sender != request.user %}
             <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 5px;">
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Начинаем опрос новых сообщений
-    const lastMessageId = {{ messages.last.id|default:0 }};
+    const lastMessageId = {{ chat_messages.last.id|default:0 }};
     const conversationId = {{ conversation.id }};
     pollNewMessages(conversationId, lastMessageId);
 });
